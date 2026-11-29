@@ -54,6 +54,15 @@
       <version>${grpc.version}</version>
       <scope>test</scope>
     </dependency>
+
+    <!-- protoc-gen-grpc-java's generated code still references
+         javax.annotation.Generated, removed from the JDK itself in Java 9.
+         Compile-only: nothing at runtime needs it. -->
+    <dependency>
+      <groupId>javax.annotation</groupId>
+      <artifactId>javax.annotation-api</artifactId>
+      <version>1.3.2</version>
+    </dependency>
   </dependencies>
 
   <build>
