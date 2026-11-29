@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package inventory;
+
+option java_package = "com.athilaf.portfolio.inventory.grpc";
+option java_multiple_files = true;
+
+service InventoryService {
+  rpc ReserveStock (ReserveRequest) returns (ReserveResponse);
+  rpc ReleaseStock (ReleaseRequest) returns (ReleaseResponse);
+  rpc GetStock (GetStockRequest) returns (StockResponse);
+}
+
+message ReserveRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message ReserveResponse {
+  bool success = 1;
+  string message = 2;
+  int32 remaining_quantity = 3;
+}
+
+message ReleaseRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message ReleaseResponse {
+  bool success = 1;
+  int32 remaining_quantity = 2;
+}
+
+message GetStockRequest {
+  string sku = 1;
+}
+
+message StockResponse {
+  string sku = 1;
+  int32 available_quantity = 2;
+  int64 version = 3;
+}
